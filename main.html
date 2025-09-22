@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منوی دیجیتال — بندرعباس مال</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'DoranFanum';
+      src: url('DORANFANUM-REGULAR.TTF') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    body {
+      font-family: 'DoranFanum', sans-serif;
+      background: linear-gradient(to bottom, #f9fafb, #e2e8f0);
+      -webkit-font-smoothing: antialiased;
+      padding: 1.5rem;
+    }
+
+    .menu-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-radius: 1rem;
+      overflow: hidden;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card-img {
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    .price {
+      font-variant-numeric: tabular-nums;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <header class="max-w-5xl mx-auto mb-6">
+    <h1 class="text-3xl font-bold mb-1">منوی دیجیتال</h1>
+    <p class="text-sm text-slate-500">ظاهر مدرن، راست‌چین و واکنش‌گرا</p>
+    <div class="mt-4 flex gap-2">
+      <input id="search" type="search" placeholder="جستجو..." class="px-3 py-2 rounded-lg border border-gray-300 shadow-sm flex-1" />
+      <select id="categoryFilter" class="px-3 py-2 rounded-lg border border-gray-300 shadow-sm">
+        <option value="all">همه دسته‌ها</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="menuGrid">
+    <!-- Items injected by JS -->
+  </main>
+
+  <template id="menu-item-template">
+    <article class="menu-card">
+      <img class="card-img" src="" alt="">
+      <div class="p-4 flex flex-col gap-2">
+        <h3 class="font-semibold item-title text-lg">عنوان</h3>
+        <p class="text-sm text-slate-500 item-desc">توضیحات کوتاه</p>
+        <div class="mt-2 font-bold text-right price item-price">0 تومان</div>
+        <div class="text-xs text-slate-400 text-right">دسته: <span class="item-cat"></span></div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const sampleMenu = [
+      { id: 1, title: 'پیتزا پپرونی', price: 458000, cat: 'خوراک', img: 'image/pizza1.jpg' },
+      { id: 2, title: 'پیتزا استیک', price: 548000, cat: 'خوراک', img: 'image/pizza2.jpg' },
+      { id: 3, title: 'سوخاری فیله سه تکه', price: 165000, cat: 'خوراک', img: 'image/Friedchicken.jpg' },
+      { id: 4, title: 'چای سیاه', price: 98000, cat: 'نوشیدنی', img: 'image/tea.jpg' },
+      { id: 5, title: 'چای کرک', price: 95000, cat: 'نوشیدنی', img: 'image/karak.jpg' },
+      { id: 6, title: 'اسپرسو', price: 87000, cat: 'نوشیدنی', img: 'image/Espresso.jpg' },
+      { id: 7, title: 'امریکانو', price: 132000, cat: 'نوشیدنی', img: 'image/Amaricano.jpg' },
+      { id: 8, title: 'موکا', price: 150000, cat: 'نوشیدنی', img: 'image/moka.jpg' },
+      { id: 9, title: 'میلک شیک نوتلا', price: 182000, cat: 'نوشیدنی', img: 'image/milk.jpg' },
+      { id: 10, title: 'میلک شیک کارامل', price: 165000, cat: 'نوشیدنی', img: 'image/milk2.jpg' },
+      { id: 11, title: 'بشقاب میوه', price: 300000, cat: 'دسر', img: 'image/Fruit.jpg' },
+      { id: 12, title: 'بشقاب شیرینی', price: 300000, cat: 'دسر', img: 'image/cake.jpg' },
+    ];
+
+    const menu = sampleMenu.slice();
+    const menuGrid = document.getElementById('menuGrid');
+    const template = document.getElementById('menu-item-template');
+    const search = document.getElementById('search');
+    const categoryFilter = document.getElementById('categoryFilter');
+
+    function formatPrice(n) { return n.toLocaleString('fa-IR') + ' تومان'; }
+
+    function renderCategories() {
+      const cats = Array.from(new Set(menu.map(m => m.cat)));
+      categoryFilter.innerHTML = '<option value="all">همه دسته‌ها</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function renderMenu(list) {
+      menuGrid.innerHTML = '';
+      list.forEach(item => {
+        const node = template.content.cloneNode(true);
+        node.querySelector('img').src = item.img;
+        node.querySelector('img').alt = item.title;
+        node.querySelector('.item-title').textContent = item.title;
+        node.querySelector('.item-desc').textContent = item.desc || '';
+        node.querySelector('.item-price').textContent = formatPrice(item.price);
+        node.querySelector('.item-cat').textContent = item.cat;
+        menuGrid.appendChild(node);
+      });
+    }
+
+    function applyFilters() {
+      const q = search.value.trim();
+      const cat = categoryFilter.value;
+      let filtered = menu.slice();
+      if (cat !== 'all') filtered = filtered.filter(i => i.cat === cat);
+      if (q) {
+        filtered = filtered.filter(i => (i.title + ' ' + i.desc + ' ' + i.price).toLowerCase().includes(q.toLowerCase()));
+      }
+      renderMenu(filtered);
+    }
+
+    renderCategories();
+    renderMenu(menu);
+
+    search.addEventListener('input', applyFilters);
+    categoryFilter.addEventListener('change', applyFilters);
+  </script>
+</body>
+</html>

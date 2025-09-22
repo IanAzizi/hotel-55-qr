@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای استفاده — بندرعباس مال</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'DoranFanum';
+      src: url('DORANFANUM-REGULAR.TTF') format('truetype');
+    }
+
+    body {
+      font-family: 'DoranFanum', sans-serif;
+      background: linear-gradient(to bottom, #f2f4f7, #dbe2ea);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #111827;
+    }
+
+    h1, h2, h3 {
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    ul {
+      margin-top: 0.5rem;
+      padding-right: 1rem;
+      list-style: inside disc;
+      color: #374151;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #1f2937;
+      border-bottom: 2px solid #3b82f6;
+      display: inline-block;
+      padding-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="container text-center mb-8">
+    <h1 class="text-4xl mb-2">راهنمای تصویری استفاده</h1>
+    <p class="text-lg text-gray-600">تنظیمات ترموستات و کنترل تلویزیون در اتاق شما</p>
+  </header>
+
+  <main class="container">
+    <!-- کارت ترموستات -->
+    <div class="card">
+      <h2 class="section-title">راهنمای تصویری استفاده از ترموستات</h2>
+      <p>جهت تنظیم دمای اتاق، کافی است دکمه‌های بالا و پایین را فشار دهید تا دمای موردنظر تنظیم شود.</p>
+      <img src="image/image.png" alt="ترموستات" />
+    </div>
+
+    <!-- کارت کنترل تلویزیون -->
+    <div class="card">
+      <h2 class="section-title">راهنمای تصویری استفاده از کنترل تلویزیون</h2>
+      <p>با فشردن کلید <strong>HOME</strong> وارد صفحه‌ای خواهید شد که به امکانات زیر دسترسی دارید:</p>
+      <ul>
+        <li>دسترسی به مرورگر اینترنت</li>
+        <li>اپلیکیشن <strong>TELEWEBION</strong> (تلوبیون) برای پخش زنده شبکه‌های داخلی و استانی</li>
+        <li>اپلیکیشن <strong>FILIMO</strong> با کاربری رایگان و نامحدود جهت نمایش فیلم و سریال و کارتون</li>
+        <li>اپلیکیشن <strong>VOODPLAY</strong> با کاربری رایگان برای دسترسی به بازی‌های دیجیتال متنوع</li>
+      </ul>
+      <img src="image/image2.jpg" alt="کنترل تلویزیون" />
+    </div>
+  </main>
+</body>
+</html>
